@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --memphis-gold: #ffd700;
+    --memphis-red: #ff6b6b;
+    --memphis-blue: #4ecdc4;
+  }
+
+  body {
+    @apply m-0 overflow-hidden select-none;
+    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont,
+      "Segoe UI", sans-serif;
+  }
+
+  /* Custom scrollbar - Memphis style */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-gray-100;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-400 border-2 border-black;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-500;
+  }
+}
+
+@layer components {
+  .memphis-card {
+    @apply bg-white border-2 border-black;
+    box-shadow: 6px 6px 0 var(--memphis-gold);
+  }
+
+  .memphis-card-sm {
+    @apply bg-white border-2 border-black;
+    box-shadow: 4px 4px 0 var(--memphis-gold);
+  }
+
+  .memphis-btn-primary {
+    @apply px-6 py-2 bg-memphis-red text-white font-bold border-2 border-black
+      rounded-full transition-all hover:brightness-110 active:translate-x-[2px]
+      active:translate-y-[2px];
+    box-shadow: 4px 4px 0 black;
+  }
+
+  .memphis-btn-primary:active {
+    box-shadow: 0 0 0 black;
+  }
+
+  .memphis-btn-secondary {
+    @apply px-6 py-2 border-2 border-black font-bold rounded-full bg-white
+      transition-all hover:bg-gray-50 active:translate-x-[2px]
+      active:translate-y-[2px];
+    box-shadow: 4px 4px 0 var(--memphis-gold);
+  }
+
+  .memphis-btn-secondary:active {
+    box-shadow: 0 0 0 var(--memphis-gold);
+  }
+
+  .memphis-input {
+    @apply w-full px-3 py-2 bg-white border-2 border-black outline-none
+      transition-all focus:ring-0;
+    box-shadow: 3px 3px 0 var(--memphis-gold);
+  }
+
+  .memphis-input:focus {
+    box-shadow: 3px 3px 0 var(--memphis-red);
+  }
+}
+
+@keyframes slide-in {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+.animate-slide-in {
+  animation: slide-in 0.2s ease-out;
+}
